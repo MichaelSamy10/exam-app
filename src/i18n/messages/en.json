@@ -21,7 +21,7 @@
       "forgot-password": "Forgot your password?",
       "login-button": "Login",
       "or": "or",
-      "demo-button": "Try the demo (no sign-up)"
+      "demo-button": "Login as Guest"
     },
     "register-page": {
       "header": "Create Account",
