@@ -19,7 +19,9 @@
       "email": "Email",
       "password": "Password",
       "forgot-password": "Forgot your password?",
-      "login-button": "Login"
+      "login-button": "Login",
+      "or": "or",
+      "demo-button": "Try the demo (no sign-up)"
     },
     "register-page": {
       "header": "Create Account",

@@ -19,7 +19,9 @@
       "email": "البريد الإلكتروني",
       "password": "كلمة المرور",
       "forgot-password": "نسيت كلمة السر؟",
-      "login-button": "تسجيل الدخول"
+      "login-button": "تسجيل الدخول",
+      "or": "أو",
+      "demo-button": "جرّب النسخة التجريبية (بدون تسجيل)"
     },
     "register-page": {
       "header": "إنشاء حساب",

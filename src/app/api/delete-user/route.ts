@@ -12,6 +12,14 @@ export async function DELETE(req: NextRequest) {
       );
     }
 
+    // Keep the shared demo account intact
+    if (token.isDemo) {
+      return NextResponse.json(
+        { message: "This action is disabled in demo mode", code: 403 },
+        { status: 403 }
+      );
+    }
+
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/auth/deleteMe`,
       {

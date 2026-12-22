@@ -12,6 +12,14 @@ export async function PUT(req: NextRequest) {
         { status: 401 }
       );
     }
+
+    // Keep the shared demo account intact
+    if (token.isDemo) {
+      return NextResponse.json(
+        { message: "This action is disabled in demo mode", code: 403 },
+        { status: 403 }
+      );
+    }
     const userData = await req.json();
 
     const response = await fetch(

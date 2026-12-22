@@ -13,6 +13,14 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
+    // Keep the shared demo account intact
+    if (token.isDemo) {
+      return NextResponse.json(
+        { message: "This action is disabled in demo mode", code: 403 },
+        { status: 403 }
+      );
+    }
+
     const passwords = await req.json();
 
     const response = await fetch(

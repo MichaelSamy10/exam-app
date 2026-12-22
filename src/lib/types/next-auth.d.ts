@@ -9,6 +9,7 @@ declare module "next-auth" {
    */
   interface User {
     accessToken: string;
+    isDemo?: boolean;
     user: {
       _id: string;
       username: string;
@@ -27,6 +28,7 @@ declare module "next-auth" {
    */
   interface Session {
     user: User["user"];
+    isDemo?: boolean;
   }
   /** The OAuth profile returned from your provider */
   interface Profile {

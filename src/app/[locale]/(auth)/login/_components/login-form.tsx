@@ -20,6 +20,7 @@ import { loginSchema } from '@/lib/schemas/auth.schema';
 import FormError from '@/components/shared/form-error';
 import { useTranslations } from 'next-intl';
 import useLogin from '../_hooks/use-login';
+import useDemoLogin from '../_hooks/use-demo-login';
 import { Spinner } from '@/components/ui/spinner';
 
 export default function LoginForm() {
@@ -28,6 +29,12 @@ export default function LoginForm() {
 
   // Mutation
   const { isPending, error, login } = useLogin();
+  const {
+    isPending: isDemoPending,
+    error: demoError,
+    demoLogin,
+  } = useDemoLogin();
+  const formError = error ?? demoError;
 
   // state
   const [show, setShow] = useState(false);
@@ -135,18 +142,36 @@ export default function LoginForm() {
         </div>
 
         {/* Form Error */}
-        {error?.message && <FormError error={error} />}
+        {formError?.message && <FormError error={formError} />}
 
         <Button
           className="w-full"
           type="submit"
           disabled={
             isPending ||
+            isDemoPending ||
             (!form.formState.isValid &&
               form.formState.isSubmitted)
           }
         >
           {isPending ? <Spinner /> : t('login-button')}
+        </Button>
+
+        {/* Demo login for visitors */}
+        <div className="flex items-center gap-3 text-sm text-gray-500">
+          <span className="h-px flex-1 bg-gray-200" />
+          {t('or')}
+          <span className="h-px flex-1 bg-gray-200" />
+        </div>
+
+        <Button
+          className="w-full"
+          type="button"
+          variant="outline"
+          onClick={() => demoLogin()}
+          disabled={isPending || isDemoPending}
+        >
+          {isDemoPending ? <Spinner /> : t('demo-button')}
         </Button>
       </form>
     </Form>
