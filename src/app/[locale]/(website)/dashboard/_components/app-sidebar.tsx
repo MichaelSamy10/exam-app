@@ -31,8 +31,8 @@ export default async function AppSidebar() {
       </SidebarHeader>
       <SidebarDetails />
       <SidebarFooter>
-        <div className="flex flex-row gap-2 md:mb-10 md:ms-10">
-          <div>
+        <div className="flex min-w-0 flex-row gap-2 md:mb-10 md:ms-10">
+          <div className="shrink-0">
             <Image
               src="/assets/images/Avatar.svg"
               alt="logo"
@@ -40,16 +40,27 @@ export default async function AppSidebar() {
               height={54}
             />
           </div>
-          <div className="flex flex-row md:me-1 md:mt-2">
-            <div>
-              <h3 className="font-medium text-primary">
+          {/* min-w-0 lets long names and emails truncate instead of overflowing */}
+          <div className="flex min-w-0 flex-1 flex-row gap-1 md:me-1 md:mt-2">
+            <div className="min-w-0 flex-1">
+              <h3
+                className="truncate font-medium text-primary"
+                dir="auto"
+                title={session?.user?.firstName}
+              >
                 {session?.user?.firstName}
               </h3>
-              <p className="text-sm text-gray-500">
+              <p
+                className="truncate text-sm text-gray-500"
+                dir="auto"
+                title={session?.user?.email}
+              >
                 {session?.user?.email}
               </p>
             </div>
-            <Dropdown />
+            <div className="shrink-0">
+              <Dropdown />
+            </div>
           </div>
         </div>
       </SidebarFooter>
