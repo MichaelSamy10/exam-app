@@ -20,8 +20,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { editUserInfo } from '@/lib/actions/edit-user.action';
 import { useToast } from '@/hooks/use-toast';
+import useLogout from '@/hooks/use-logout';
 import { deleteUser } from '@/lib/actions/delete-user.action';
-import { signOut, useSession } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
 import FormError from '@/components/shared/form-error';
 import DeleteDialog from './_components/deleteDialog';
 import { useRouter } from 'next/navigation';
@@ -45,6 +46,7 @@ export default function Profile() {
   // Hooks
   const { toast } = useToast();
   const { update } = useSession();
+  const logout = useLogout();
 
   // Form
   const form = useForm<ProfileFields>({
@@ -104,7 +106,7 @@ export default function Profile() {
 
     setTimeout(async () => {
       // Sign out user
-      await signOut({ callbackUrl: '/login' });
+      await logout();
     }, 2000);
   };
 

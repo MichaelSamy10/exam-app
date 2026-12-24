@@ -1,7 +1,7 @@
 'use client';
 
 import { LogOut } from 'lucide-react';
-import { signOut } from 'next-auth/react';
+import useLogout from '@/hooks/use-logout';
 import React from 'react';
 import { useTranslations } from 'next-intl';
 
@@ -18,9 +18,12 @@ export default function Logout({
   // Translations
   const t = useTranslations('dashboard.dropdown');
 
+  // Hooks
+  const logout = useLogout();
+
   return (
     <div
-      onClick={() => signOut()}
+      onClick={logout}
       className={`flex h-12 cursor-pointer flex-col items-center gap-2 pt-1 text-red-600 md:flex-row md:p-4 ${className}`}
     >
       <LogOut
